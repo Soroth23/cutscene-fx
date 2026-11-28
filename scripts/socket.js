@@ -2,7 +2,7 @@ import { localShake } from "./effects/shake.js";
 import { localFlash } from "./effects/flash.js";
 import { localFade } from "./effects/fade.js";
 import { localStartStarfield, localStopStarfield } from "./effects/starfield.js";
-import { localDialogueLine, localDialogueFinishTyping, localDialogueInput, localDialogueClear } from "./effects/dialogue.js";
+import { localDialogueLine, localDialogueFinishTyping, localDialogueInput, localDialogueClear, localDialoguePreload } from "./effects/dialogue.js";
 import { localMoveTokens } from "./effects/tokenmove.js";
 import { localPlayMusic } from "./effects/music.js";
 import { localClearWhiteout, localWhiteout } from "./effects/whiteout.js";
@@ -64,6 +64,11 @@ export function registerSocket() {
     socket.register(
         "dialogueClear",
         localDialogueClear
+    );
+
+    socket.register(
+        "dialoguePreload",
+        localDialoguePreload
     );
 
     socket.register(

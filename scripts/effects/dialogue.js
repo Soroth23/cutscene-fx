@@ -556,6 +556,21 @@ function sendInput() {
 }
 
 
+// Loads portraits ahead of time so swapping images between lines doesn't flash blank
+
+export function localDialoguePreload(urls = []) {
+
+    for (const url of urls) {
+
+        const img = new Image();
+
+        img.src = url;
+
+    }
+
+}
+
+
 export function localDialogueFinishTyping(lineId) {
 
     if (view?.line.lineId === lineId)
@@ -661,6 +676,20 @@ export async function playDialogue(lines = [], options = {}) {
     };
 
     run = thisRun;
+
+    const portraits = [...new Set(
+        lines
+            .map(entry => typeof entry === "string" ? defaults.portrait : entry.portrait ?? defaults.portrait)
+            .filter(portrait => portrait)
+    )];
+
+    if (portraits.length > 0) {
+
+        getSocket().executeForOthers("dialoguePreload", portraits);
+
+        localDialoguePreload(portraits);
+
+    }
 
     for (const entry of lines) {
 
