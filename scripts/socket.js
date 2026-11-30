@@ -14,6 +14,7 @@ import { localImpact } from "./effects/impact.js";
 import { localScreenGrey, localScreenCover, localScreenReveal } from "./effects/screen.js";
 import { localLockTokens, localFadeTokens, localSetTokensHidden } from "./effects/tokens.js";
 import { localMoveTile, localSetTilePosition } from "./effects/tiles.js";
+import { localBossIntro, localBossCollapse } from "./effects/bossintro.js";
 
 let socket;
 
@@ -179,6 +180,16 @@ export function registerSocket() {
     socket.register(
         "tileSetPosition",
         localSetTilePosition
+    );
+
+    socket.register(
+        "bossIntro",
+        localBossIntro
+    );
+
+    socket.register(
+        "bossCollapse",
+        localBossCollapse
     );
 
 }

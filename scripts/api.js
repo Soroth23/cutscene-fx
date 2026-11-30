@@ -2,6 +2,7 @@ import { getSocket } from "./socket.js";
 import { playDialogue, showDialogue, clearDialogue, registerDialogueStyle } from "./effects/dialogue.js";
 import { resolveTokens, tokensInsideTile, waitUntilInside } from "./effects/tokens.js";
 import { resolveTileId } from "./effects/tiles.js";
+import { BOSS_INTRO_DURATION, BOSS_COLLAPSE_DURATION } from "./effects/bossintro.js";
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -518,6 +519,67 @@ Cutscene.impact = function(options = {}) {
         "impact",
         options
     );
+
+};
+
+Cutscene.boss = {};
+
+// token: the boss's token name or id. image and title default to the token's.
+// Other options: width, top, hideSelector, dim, intensity, glowColor, coreColor, sound, volume
+
+Cutscene.boss.intro = async function({
+
+    token = null,
+
+    image = null,
+
+    title = null,
+
+    ...options
+
+} = {}) {
+
+    const bossToken = token ? resolveTokens([token])[0] : null;
+
+    const combatant =
+        game.combat?.combatants.find(c => bossToken ? c.tokenId === bossToken.id : c.name === token);
+
+    const tokenImage = bossToken?.document.texture.src ?? combatant?.img;
+    const actorImage = bossToken?.actor?.img ?? combatant?.actor?.img;
+
+    // Animated tokens can't go in the frame, so use the actor portrait for those
+    image ??= tokenImage && !/\.(webm|mp4|ogv)$/i.test(tokenImage) ? tokenImage : actorImage;
+
+    if (!image) {
+
+        ui.notifications.error(`Boss token '${token}' not found. Pass a token name/id or an image.`);
+
+        return;
+
+    }
+
+    await getSocket().executeForEveryone(
+        "bossIntro",
+        {
+            ...options,
+            image,
+            title: title ?? bossToken?.name ?? combatant?.name ?? "",
+            bossTokenId: bossToken?.id ?? combatant?.tokenId ?? null
+        }
+    );
+
+    await wait(BOSS_INTRO_DURATION);
+
+};
+
+Cutscene.boss.collapse = async function(options = {}) {
+
+    await getSocket().executeForEveryone(
+        "bossCollapse",
+        options
+    );
+
+    await wait(BOSS_COLLAPSE_DURATION);
 
 };
 
