@@ -1,0 +1,853 @@
+/* ==========================================================
+   Show stage (scripts/effects/stage)
+   ========================================================== */
+
+.cfx-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 9970;
+    background: #000;
+    overflow: hidden;
+    pointer-events: auto;
+    cursor: default;
+    user-select: none;
+}
+
+.cfx-stage-shaker,
+.cfx-stage-layer,
+.cfx-fx,
+.cfx-stage-bgfill,
+.cfx-stage-cover {
+    position: absolute;
+    inset: 0;
+}
+
+.cfx-stage-layer,
+.cfx-fx {
+    pointer-events: none;
+}
+
+.cfx-stage-cover {
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cfx-fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cfx-fx-flash {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ---------- Token ---------- */
+
+.cfx-stage-token {
+    position: absolute;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+.cfx-stage-token-motion,
+.cfx-stage-token-body {
+    position: absolute;
+    inset: 0;
+}
+
+.cfx-stage-token-body {
+    transform-origin: 50% 100%;
+    perspective: 1600px;
+}
+
+.cfx-stage-token-glow {
+    position: absolute;
+    inset: -25%;
+    background: radial-gradient(circle, rgba(255, 240, 190, 0.3), transparent 62%);
+}
+
+.cfx-stage-token-media {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.65));
+}
+
+.cfx-frame-circle {
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #f2c94c;
+    box-shadow: 0 0 30px rgba(242, 201, 76, 0.5);
+    box-sizing: border-box;
+}
+
+.cfx-stage-nameplate {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    margin-top: 4px;
+    white-space: nowrap;
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: clamp(28px, 3vw, 54px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffd54a;
+    -webkit-text-stroke: 2px #3a2300;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+}
+
+
+/* ---------- Playing cards ---------- */
+
+.cfx-card {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+.cfx-card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 6% / 4.3%;
+    backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.cfx-card-front {
+    background: #fbf8ef;
+    border: 3px solid #d8ccaa;
+    box-sizing: border-box;
+}
+
+.cfx-card-back {
+    transform: rotateY(180deg);
+}
+
+.cfx-card-pattern {
+    background-color: #b3122a;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 3px, transparent 3px 10px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 3px, transparent 3px 10px);
+    border: 4px solid #fff;
+    box-shadow: inset 0 0 0 3px #b3122a, inset 0 0 0 5px #fff, 0 6px 14px rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.cfx-card-art {
+    position: absolute;
+    left: 10%;
+    top: 13%;
+    width: 80%;
+    height: 74%;
+    object-fit: contain;
+    border: none;
+}
+
+.cfx-card-corner {
+    position: absolute;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    line-height: 1;
+    text-align: center;
+    color: #151515;
+}
+
+.cfx-card-corner.cfx-red {
+    color: #c4102a;
+}
+
+.cfx-card-corner.cfx-tl {
+    top: 3.5%;
+    left: 6%;
+}
+
+.cfx-card-corner.cfx-br {
+    bottom: 3.5%;
+    right: 6%;
+    rotate: 180deg;
+}
+
+.cfx-deck {
+    position: absolute;
+    left: 50%;
+    bottom: 3vh;
+    translate: -50% 160%;
+}
+
+.cfx-deck-card {
+    position: absolute;
+    inset: 0;
+}
+
+
+/* ---------- Captions ---------- */
+
+.cfx-stage-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 5vh;
+    transform: translateX(-50%);
+    width: min(1150px, 90vw);
+    box-sizing: border-box;
+    padding: 20px 34px 22px;
+    background: linear-gradient(180deg, rgba(42, 18, 96, 0.95), rgba(14, 8, 48, 0.97));
+    border: 3px solid #f2c94c;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(242, 201, 76, 0.35);
+    color: #fff;
+    font-family: "Signika", sans-serif;
+    font-weight: 600;
+    font-size: clamp(20px, 2vw, 34px);
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+.cfx-stage-caption.cfx-pos-center {
+    bottom: auto;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cfx-stage-caption.cfx-pos-top {
+    bottom: auto;
+    top: 5vh;
+}
+
+.cfx-stage-caption.cfx-nobox {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.cfx-w {
+    display: inline-block;
+}
+
+.cfx-lw {
+    white-space: nowrap;
+}
+
+.cfx-l {
+    display: inline-block;
+    position: relative;
+}
+
+/* Words and letters appear one by one */
+.cfx-u {
+    opacity: 0;
+    translate: 0 0.3em;
+    transition: opacity 0.18s ease, translate 0.25s ease-out, scale 0.25s cubic-bezier(.3, 1.8, .5, 1);
+}
+
+.cfx-l.cfx-u {
+    translate: 0 0;
+    scale: 0.3;
+}
+
+.cfx-u.on {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+}
+
+/* Letter wobble shared by shake and bleed. --a / --b are random per letter. */
+@keyframes cfx-jitter {
+    0% { transform: translate(calc(var(--a) * var(--amp) * 1px), calc(var(--b) * var(--amp) * 1px)) rotate(calc(var(--a) * 3deg)); }
+    50% { transform: translate(calc(var(--b) * var(--amp) * -1px), calc(var(--a) * var(--amp) * 1px)) rotate(calc(var(--b) * -3deg)); }
+    100% { transform: translate(calc(var(--a) * var(--amp) * -1px), calc(var(--b) * var(--amp) * -1px)) rotate(calc(var(--a) * 2deg)); }
+}
+
+.cfx-t-small {
+    font-size: 0.62em;
+    font-style: italic;
+    font-weight: 400;
+    color: #c7c3e6;
+}
+
+.cfx-t-big {
+    font-size: 1.5em;
+    font-weight: 800;
+}
+
+.cfx-t-emph {
+    font-style: italic;
+    font-weight: 800;
+    color: #ffd54a;
+    text-shadow: 0 0 12px rgba(255, 200, 60, 0.6), 0 2px 2px #000;
+}
+
+.cfx-t-shake {
+    display: block;
+    margin: 0.1em 0;
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: 2.4em;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+}
+
+.cfx-t-shake .cfx-l {
+    --amp: 2.5;
+    animation: cfx-jitter 0.12s steps(2) infinite;
+    animation-delay: calc(var(--i) * -37ms);
+}
+
+.cfx-t-bleed {
+    display: block;
+    margin: 0.05em 0 0.35em;
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: 3em;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-shadow: none;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.6)) drop-shadow(0 3px 0 #200000);
+}
+
+.cfx-t-bleed .cfx-l {
+    --amp: 3.5;
+    color: #c40000;
+    background: linear-gradient(180deg, #ff4a3a 0%, #c00000 45%, #5c0000 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: cfx-jitter 0.09s steps(2) infinite;
+    animation-delay: calc(var(--i) * -29ms);
+}
+
+.cfx-drip {
+    position: absolute;
+    left: var(--x);
+    top: 82%;
+    width: var(--w);
+    height: 0;
+    background: linear-gradient(180deg, #a00000, #5a0000);
+    border-radius: 0 0 999px 999px;
+    animation: cfx-drip var(--dur) ease-in var(--delay) forwards;
+}
+
+@keyframes cfx-drip {
+    to { height: var(--len); }
+}
+
+.cfx-t-rainbow {
+    display: block;
+    margin: 0.1em 0;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;
+    font-weight: 900;
+    font-size: 2.2em;
+    line-height: 1.2;
+    -webkit-text-stroke: 4px #fff;
+    paint-order: stroke fill;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.55));
+}
+
+.cfx-t-rainbow .cfx-l {
+    color: hsl(calc(var(--i) * 37) 95% 52%);
+    rotate: calc(var(--a) * 12deg);
+    animation: cfx-bounce 0.55s ease-in-out infinite alternate, cfx-hue 2s linear infinite;
+    animation-delay: calc(var(--i) * -90ms), 0s;
+}
+
+@keyframes cfx-bounce {
+    from { transform: translateY(-0.1em); }
+    to { transform: translateY(0.1em); }
+}
+
+@keyframes cfx-hue {
+    to { filter: hue-rotate(360deg); }
+}
+
+.cfx-t-squiggle {
+    font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+    font-size: 0.72em;
+    font-style: italic;
+    font-weight: 400;
+    color: #c9b8ff;
+}
+
+.cfx-t-squiggle .cfx-l {
+    animation: cfx-wave 1.1s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -110ms);
+}
+
+@keyframes cfx-wave {
+    0%, 100% { transform: translateY(-0.14em) rotate(-7deg); }
+    50% { transform: translateY(0.14em) rotate(7deg); }
+}
+
+.cfx-t-menace {
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: 1.7em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ff1e1e;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8), 0 0 26px rgba(120, 0, 0, 0.9), 0 2px 0 #000;
+}
+
+.cfx-t-menace .cfx-l {
+    animation: cfx-throb 1.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -60ms);
+}
+
+@keyframes cfx-throb {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12) translateY(-0.03em); }
+}
+
+.cfx-t-glitch {
+    font-family: "Courier New", monospace;
+    font-size: 1.6em;
+    letter-spacing: 0.12em;
+    color: #ddd;
+    text-shadow: 2px 0 #f00, -2px 0 #0ff;
+}
+
+.cfx-t-glitch .cfx-l {
+    animation: cfx-glitch 2.3s steps(1) infinite;
+    animation-delay: calc(var(--i) * -0.37s);
+}
+
+@keyframes cfx-glitch {
+    0%, 86% { transform: none; filter: none; }
+    88% { transform: translateX(0.15em) skewX(20deg); filter: brightness(2); }
+    92% { transform: translateX(-0.1em); filter: none; }
+    95% { transform: none; filter: brightness(0.2); }
+    97% { transform: none; filter: none; }
+}
+
+
+/* ---------- Spotlights, credits, title ---------- */
+
+.cfx-spotlight {
+    position: absolute;
+    bottom: -10%;
+    width: 24vw;
+    height: 150vh;
+    margin-left: -12vw;
+    transform-origin: 50% 100%;
+    background: linear-gradient(to top, var(--beam), transparent 85%);
+    clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
+    filter: blur(6px);
+    mix-blend-mode: screen;
+}
+
+.cfx-credit {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    translate: -50% -50%;
+    width: 80vw;
+    text-align: center;
+    opacity: 0;
+}
+
+.cfx-credit-role {
+    font-family: "Signika", sans-serif;
+    font-size: clamp(16px, 1.6vw, 28px);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #f2c94c;
+    margin-bottom: 0.4em;
+}
+
+.cfx-credit-name {
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: clamp(40px, 5vw, 96px);
+    letter-spacing: 0.05em;
+    color: #fff;
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.35), 0 4px 8px #000;
+}
+
+.cfx-title-rays {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 170vmax;
+    height: 170vmax;
+    margin: -85vmax 0 0 -85vmax;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 205, 80, 0.3) 0deg 7deg, transparent 7deg 18deg);
+    -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 55%);
+    mask-image: radial-gradient(circle, #000 8%, transparent 55%);
+    animation: cfx-rays-spin 40s linear infinite;
+}
+
+@keyframes cfx-rays-spin {
+    to { transform: rotate(360deg); }
+}
+
+.cfx-title {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    translate: -50% -50%;
+    text-align: center;
+}
+
+.cfx-title-frame {
+    position: relative;
+    padding: 0.35em 0.9em 0.45em;
+    border: 6px solid #b8860b;
+    border-radius: 28px;
+    background: radial-gradient(ellipse at 50% 40%, rgba(80, 20, 120, 0.85), rgba(20, 4, 40, 0.92));
+    box-shadow: 0 0 0 3px #ffe08a, 0 0 60px rgba(255, 190, 60, 0.45), inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.cfx-title-plain {
+    position: relative;
+}
+
+.cfx-title-stack {
+    display: grid;
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: clamp(64px, 10vw, 190px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.cfx-title-stack > span {
+    grid-area: 1 / 1;
+}
+
+.cfx-title-shadow {
+    color: #3a1d00;
+    -webkit-text-stroke: 10px #2a1200;
+    translate: 5px 8px;
+}
+
+.cfx-title-gold {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #7a4a00;
+    background-image:
+        linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%),
+        linear-gradient(180deg, #fff6c2 0%, #ffd34d 30%, #e9a50b 50%, #fff0a0 56%, #c07a05 80%, #8a5200 100%);
+    background-size: 300% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    background-position: 150% 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: cfx-sheen var(--sheen-every, 3500ms) ease-in-out infinite;
+}
+
+@keyframes cfx-sheen {
+    0% { background-position: 150% 0, 0 0; }
+    45%, 100% { background-position: -50% 0, 0 0; }
+}
+
+.cfx-title-sub {
+    margin-top: 0.3em;
+    font-family: "Signika", sans-serif;
+    font-weight: 700;
+    font-size: clamp(18px, 2vw, 36px);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #ffe9a8;
+    text-shadow: 0 2px 4px #000;
+}
+
+.cfx-bulb {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: #fff7c8;
+    box-shadow: 0 0 12px 4px rgba(255, 220, 100, 0.9);
+    animation: cfx-bulb-chase 0.75s steps(1) infinite;
+}
+
+@keyframes cfx-bulb-chase {
+    0% { background: #fff7c8; box-shadow: 0 0 12px 4px rgba(255, 220, 100, 0.9); }
+    33% { background: #6b4b10; box-shadow: none; }
+}
+
+.cfx-sparkle {
+    position: absolute;
+    color: #fff6c8;
+    text-shadow: 0 0 10px #ffd34d;
+    translate: -50% -50%;
+    opacity: 0;
+    animation: cfx-twinkle 2s ease-in-out infinite;
+}
+
+@keyframes cfx-twinkle {
+    0%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; }
+    50% { opacity: 1; scale: 1; rotate: 90deg; }
+}
+
+
+/* ---------- Lineup ---------- */
+
+.cfx-lineup {
+    position: absolute;
+    left: 50%;
+    translate: -50% -50%;
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+}
+
+.cfx-lineup-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cfx-lineup-media {
+    object-fit: contain;
+    border: none;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.7));
+}
+
+.cfx-lineup-name {
+    margin-top: 4px;
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: clamp(18px, 1.8vw, 32px);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ffd54a;
+    -webkit-text-stroke: 1.5px #3a2300;
+    paint-order: stroke fill;
+    white-space: nowrap;
+}
+
+
+/* ---------- Wallpaper ---------- */
+
+.cfx-wallpaper {
+    position: absolute;
+    inset: 0;
+    background-color: #c9b98a;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(120, 100, 50, 0.35) 0 6px, transparent 7px),
+        radial-gradient(ellipse 8px 20px at 50% 50%, rgba(140, 120, 70, 0.3) 0 99%, transparent 100%),
+        repeating-linear-gradient(90deg,
+            rgba(110, 95, 55, 0.3) 0 3px, transparent 3px 38px,
+            rgba(110, 95, 55, 0.2) 38px 41px, transparent 41px 80px);
+    background-size: 80px 80px, 80px 80px, auto;
+    background-position: 0 0, 40px 40px, 0 0;
+    filter: saturate(0.55) sepia(0.35) brightness(0.85);
+}
+
+.cfx-wallpaper.cfx-wallpaper-custom {
+    background-size: cover;
+    background-position: center;
+    filter: saturate(0.6) sepia(0.25) brightness(0.85);
+}
+
+.cfx-wallpaper-stains {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 18% 12% at 12% 18%, rgba(110, 80, 20, 0.35), transparent 70%),
+        radial-gradient(ellipse 10% 22% at 85% 30%, rgba(100, 75, 25, 0.3), transparent 70%),
+        radial-gradient(circle at 72% 78%, transparent 7%, rgba(110, 85, 30, 0.35) 8%, transparent 10%),
+        radial-gradient(ellipse 25% 15% at 30% 88%, rgba(90, 70, 25, 0.3), transparent 70%);
+}
+
+.cfx-wallpaper-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(30, 25, 10, 0.8) 100%);
+}
+
+.cfx-wallpaper-flicker {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    animation: cfx-sad-flicker 7s linear infinite;
+}
+
+@keyframes cfx-sad-flicker {
+    0%, 61%, 64%, 67%, 100% { opacity: 0.05; }
+    62% { opacity: 0.4; }
+    65% { opacity: 0.25; }
+    66% { opacity: 0.5; }
+}
+
+
+/* ---------- Woods, paper, contract ---------- */
+
+.cfx-flashlight {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 40%, transparent 0 20vh, rgba(0, 0, 0, 0.88) 42vh);
+    animation: cfx-torch 5s ease-in-out infinite;
+}
+
+@keyframes cfx-torch {
+    0%, 100% { opacity: 1; }
+    48% { opacity: 1; }
+    50% { opacity: 0.85; }
+    52% { opacity: 1; }
+    70% { opacity: 0.93; }
+}
+
+.cfx-pages-counter {
+    position: absolute;
+    left: 3vw;
+    top: 3vh;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 2.2vw, 40px);
+    color: #f2f2f2;
+    text-shadow: 0 0 6px #000, 0 2px 2px #000;
+    transform-origin: 0 50%;
+}
+
+.cfx-paperball {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+}
+
+.cfx-contract {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    translate: -50% -50%;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.7));
+}
+
+.cfx-contract.cfx-burning {
+    filter: drop-shadow(0 0 22px rgba(255, 120, 20, 0.75)) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6));
+}
+
+.cfx-ember {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: #ffcf4a;
+    box-shadow: 0 0 8px 3px rgba(255, 120, 20, 0.9);
+}
+
+
+/* ---------- Token states used by fx ---------- */
+
+.cfx-rgb-glitch {
+    filter:
+        drop-shadow(calc(var(--glitch, 0) * 10px) 0 0 rgba(255, 0, 0, 0.75))
+        drop-shadow(calc(var(--glitch, 0) * -10px) 0 0 rgba(0, 255, 255, 0.75));
+}
+
+.cfx-brainwash {
+    animation: cfx-brainwash 2.4s ease-in-out infinite;
+}
+
+.cfx-brainwash.cfx-brainwash-frenzy {
+    animation-duration: 0.7s;
+}
+
+@keyframes cfx-brainwash {
+    0% { transform: rotate(-5deg); filter: hue-rotate(0deg) saturate(1.4); }
+    25% { transform: rotate(4deg) scale(1.04); }
+    50% { transform: rotate(-3deg); filter: hue-rotate(180deg) saturate(2); }
+    75% { transform: rotate(6deg) scale(0.97); }
+    100% { transform: rotate(-5deg); filter: hue-rotate(360deg) saturate(1.4); }
+}
+
+
+/* ---------- House of cards ---------- */
+
+.cfx-house {
+    position: absolute;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+}
+
+.cfx-hcard {
+    position: absolute;
+    border-width: 3px;
+    border-radius: 4px;
+}
+
+.cfx-hflat {
+    position: absolute;
+    height: 6px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fff 0 30%, #b3122a 30% 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cfx-bottle {
+    position: absolute;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+}
+
+
+/* ---------- Slash, ball ---------- */
+
+.cfx-slash-half {
+    position: absolute;
+    inset: 0;
+}
+
+.cfx-slash-line {
+    position: absolute;
+    height: 8px;
+    margin-top: -4px;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, var(--slash) 18%, #fff 50%, var(--slash) 82%, transparent);
+    box-shadow: 0 0 18px 6px var(--slash);
+    border-radius: 50%;
+}
+
+.cfx-ball {
+    position: absolute;
+    border-radius: 50%;
+    filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.6));
+}
+
+.cfx-ball-inner {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75) 0 7%, transparent 24%),
+        linear-gradient(0deg, transparent 44%, rgba(255, 255, 255, 0.85) 44% 56%, transparent 56%),
+        radial-gradient(circle at 50% 50%, var(--ball) 55%, color-mix(in srgb, var(--ball), #000 55%) 100%);
+}
+
+.cfx-bonk {
+    position: absolute;
+    translate: -50% -50%;
+    rotate: -8deg;
+    font-family: "Comic Sans MS", "Impact", cursive;
+    font-weight: 900;
+    font-size: clamp(48px, 6vw, 110px);
+    color: #ffe14a;
+    -webkit-text-stroke: 5px #000;
+    paint-order: stroke fill;
+    filter: drop-shadow(5px 6px 0 #c0151b);
+    white-space: nowrap;
+}
+
+.cfx-puff {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(230, 220, 200, 0.95), rgba(180, 170, 150, 0) 70%);
+}

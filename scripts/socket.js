@@ -15,6 +15,7 @@ import { localScreenGrey, localScreenCover, localScreenReveal } from "./effects/
 import { localLockTokens, localFadeTokens, localSetTokensHidden } from "./effects/tokens.js";
 import { localMoveTile, localSetTilePosition } from "./effects/tiles.js";
 import { localBossIntro, localBossCollapse } from "./effects/bossintro.js";
+import { localStage } from "./effects/stage/index.js";
 
 let socket;
 
@@ -190,6 +191,12 @@ export function registerSocket() {
     socket.register(
         "bossCollapse",
         localBossCollapse
+    );
+
+    // Every show-stage command goes through this one handler: ("open", {...}), ("fx", {...})...
+    socket.register(
+        "stage",
+        localStage
     );
 
 }

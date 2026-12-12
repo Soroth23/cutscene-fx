@@ -3,6 +3,7 @@ import { playDialogue, showDialogue, clearDialogue, registerDialogueStyle } from
 import { resolveTokens, tokensInsideTile, waitUntilInside } from "./effects/tokens.js";
 import { resolveTileId } from "./effects/tiles.js";
 import { BOSS_INTRO_DURATION, BOSS_COLLAPSE_DURATION } from "./effects/bossintro.js";
+import { registerStageAPI } from "./stage-api.js";
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -582,6 +583,8 @@ Cutscene.boss.collapse = async function(options = {}) {
     await wait(BOSS_COLLAPSE_DURATION);
 
 };
+
+    registerStageAPI();
 
     console.log("STARFIELD API CREATED", Cutscene.starfield);
 

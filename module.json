@@ -25,7 +25,8 @@
   },
 
   "styles": [
-      "cutscene.css"
+      "cutscene.css",
+      "stage.css"
   ],
 
   "compatibility": {
