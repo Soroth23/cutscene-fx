@@ -789,7 +789,7 @@ function makeContext(st, container) {
             const size = Math.min(window.innerHeight * 0.4, 400);
 
             const left = window.innerWidth / 2 - size / 2;
-            const top = window.innerHeight * 0.4 - size / 2;
+            const top = window.innerHeight * 0.5 - size / 2;
 
             return { left, top, width: size, height: size, right: left + size, bottom: top + size };
 
@@ -1101,7 +1101,7 @@ const commands = {
     },
 
 
-    token({ image, name = "", size = null, frame = "none", enter = "pop", showName = true, y = 40, card = {} } = {}) {
+    token({ image, name = "", size = null, frame = "none", enter = "pop", showName = true, y = 50, card = {} } = {}) {
 
         const st = ensureStage();
 
@@ -1110,7 +1110,7 @@ const commands = {
         if (!image)
             return;
 
-        const px = size ?? Math.round(Math.min(window.innerHeight * 0.42, 440));
+        const px = size ?? Math.round(Math.min(window.innerHeight * 0.38, 420));
 
         const wrap = el("div", "cfx-stage-token", st.layers.token);
 

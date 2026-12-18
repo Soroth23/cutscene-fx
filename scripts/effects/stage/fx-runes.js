@@ -10,7 +10,7 @@ registerStageFx("hypnoSpiral", {
 
     layer: "back",
 
-    start(ctx, { arms = 8, speed = 1, twist = 0.012, saturation = 85, y = 40 } = {}) {
+    start(ctx, { arms = 8, speed = 1, twist = 0.012, saturation = 85, y = 50 } = {}) {
 
         const { g, size } = ctx.canvas({ dprCap: 1 });
 

@@ -13,31 +13,31 @@
 
 // Leave any of these as "" to skip that sound.
 const SOUNDS = {
-    snap: "",            // lights snapping off at the very start
-    introMusic: "",      // the 1:10 opening theme
-    segmentMusic: "",    // plays under all six contestants and the outro
-    titleSting: "",      // when the gold title slams in
+    snap: "worlds/dandd-code-testing/assets/lights-sound-effect.mp3",            // lights snapping off at the very start
+    introMusic: "worlds/dandd-code-testing/assets/Number%20Go%20Up%20Intro.mp3",      // the 1:10 opening theme
+    segmentMusic: "worlds/dandd-code-testing/assets/Number%20Go%20Up%20Theme.mp3",    // plays under all six contestants and the outro
+    titleSting: "worlds/dandd-code-testing/assets/lineupDing.mp3",      // when the gold title slams in
 
-    paperHit: "",        // Warren: paper ball bonks
-    penScratch: "",      // Warren: contract being signed
-    fireWhoosh: "",      // Warren: contract going up in flames
+    paperHit: "worlds/dandd-code-testing/assets/slap.mp3",        // Warren: paper ball bonks
+    penScratch: "worlds/dandd-code-testing/assets/pen-scratch.mp3",      // Warren: contract being signed
+    fireWhoosh: "worlds/dandd-code-testing/assets/fire-whoosh.mp3",      // Warren: contract going up in flames
 
-    pour: "",            // Bob: glugging / pouring
-    water: "",           // Pioccle: rushing water
-    runeHum: "",         // Pioccle: when the madness kicks in
+    pour: "worlds/dandd-code-testing/assets/bobPour.mp3",            // Bob: glugging / pouring
+    water: "worlds/dandd-code-testing/assets/waterPour.mp3",           // Pioccle: rushing water
+    runeHum: "worlds/dandd-code-testing/assets/magicRune.mp3",         // Pioccle: when the madness kicks in
 
-    cardFlip: "",        // Gambit: card drawn from the deck
-    cardPlace: "",       // Gambit: each level of the house of cards
-    bottleCrash: "",     // Gambit: bottle hits the house
+    cardFlip: "worlds/dandd-code-testing/assets/card-flip.mp3",        // Gambit: card drawn from the deck
+    cardPlace: "worlds/dandd-code-testing/assets/card-swap.mp3",       // Gambit: each level of the house of cards
+    bottleCrash: "worlds/dandd-code-testing/assets/bottle-breaking-sound-effect.mp3",     // Gambit: bottle hits the house
 
-    static: "",          // R.G.B.: looping TV static (gets louder as it creeps in)
+    static: "worlds/dandd-code-testing/assets/static.mp3",          // R.G.B.: looping TV static (gets louder as it creeps in)
 
-    slash: "",           // Gregory: opening slash
-    sting: "",           // Gregory: "Murderous Intent!"
-    bonk: "",            // Gregory: the ball landing on him
-    boing: "",           // Gregory: the ball bouncing away
+    slash: "worlds/dandd-code-testing/assets/Slash.mp3",           // Gregory: opening slash
+    sting: "worlds/dandd-code-testing/assets/scary-sting.mp3",           // Gregory: "Murderous Intent!"
+    bonk: "worlds/dandd-code-testing/assets/bonk.mp3",            // Gregory: the ball landing on him
+    boing: "worlds/dandd-code-testing/assets/boing.mp3",           // Gregory: the ball bouncing away
 
-    lineupDing: ""       // outro: each contestant popping into the lineup
+    lineupDing: "worlds/dandd-code-testing/assets/lineupDing.mp3"       // outro: each contestant popping into the lineup
 };
 
 const MUSIC_VOLUME = 0.6;
@@ -52,22 +52,27 @@ const TOKENS = {
     gregory: "Gregory"
 };
 
+// Where the contestant sits: % down the screen (50 = dead centre) and height in px
+// (null = automatic, about 38% of the screen height). Every effect around the token follows it.
+const TOKEN_Y = 50;
+const TOKEN_SIZE = null;
+
 // Optional: an image for Bob's wallpaper ("" uses the built-in drab stripes)
 const BOB_WALLPAPER = "";
 
-// The big opening map everyone ends up on
-const FINAL_SCENE = "";
+// The big opening map everyone ends up on: its name, or its UUID ("Scene.xxxx")
+const FINAL_SCENE = "Scene.UMsbdCA8C50tnpzY";
 
-const SHOW_TITLE = "YOUR SHOW TITLE";
-const SHOW_SUBTITLE = "";              // e.g. "Season One"
+const SHOW_TITLE = "Make That Number Go UP!";
+const SHOW_SUBTITLE = "Act 1";              // e.g. "Season One"
 
 // Credits roll during the intro music, then the title lands at TITLE_AT
 const CREDITS = [
-    { role: "Starring", name: "[Contestant names]" },
-    { role: "Hosted by", name: "[Your host name]" },
-    { role: "Produced by", name: "[Credit]" },
-    { role: "Special thanks", name: "[Credit]" },
-    { role: "Live from", name: "[Location]" }
+    { role: "Starring", name: "Gregory Greyfur, Bob, Warren F. Stanton, Pioccle, Gambit, R.G.B" },
+    { role: "Hosted by", name: "Frank the Fox" },
+    { role: "Produced by", name: "Bob and Friends" },
+    { role: "Special thanks", name: "Cyris <3" },
+    { role: "Live from", name: "The Void" }
 ];
 
 const INTRO_LENGTH = 70000;     // 1:10 of opening music, in ms
@@ -75,12 +80,13 @@ const TITLE_AT = 52000;         // when the title appears; line it up with a big
 
 // Outro: the rules, one entry per caption (strings or arrays of styled parts)
 const RULES = [
-    "[Rule one goes here]",
-    "[Rule two goes here]",
-    "[Rule three goes here]"
+    "You all will have to make your way through this sleepless city and deal with its wacky and zany characters in order to win over enough souls to escape!",
+    "For any of my beautiful bouncing contestants, you must complete your own personal task before the void will set you free.",
+    "Once you have won over 80% of the population of my city and completed your tasks, you will at long last be granted passage to the Ancient Temple you seek!",
+    "But not before you face one, final challenge..."
 ];
 
-const SEND_OFF = "[Where they're being sent - e.g. 'Contestants, report to the city!']";
+const SEND_OFF = "Paradisus";
 
 
 // ---------- The show ----------
@@ -95,11 +101,22 @@ const contestants = Object.values(TOKENS).map(ref => S.tokenInfo(ref)).filter(Bo
 if (contestants.length !== Object.keys(TOKENS).length)
     return ui.notifications.error("Some contestant tokens weren't found on this scene - check TOKENS.");
 
+// The scene changer looks scenes up by name, so turn a UUID into the scene's name
+const finalScene = FINAL_SCENE.startsWith("Scene.")
+    ? game.scenes.get(FINAL_SCENE.slice(6))?.name
+    : game.scenes.getName(FINAL_SCENE)?.name;
+
+if (FINAL_SCENE && !finalScene)
+    return ui.notifications.error(`Final scene '${FINAL_SCENE}' wasn't found - check FINAL_SCENE.`);
+
 S.preload({
     images: [BOB_WALLPAPER, ...contestants.map(c => c.image)],
     sounds: Object.values(SOUNDS)
 });
 
+
+// Puts a contestant on stage at the shared position and size
+const showToken = (token, options = {}) => S.token({ token, y: TOKEN_Y, size: TOKEN_SIZE, ...options });
 
 // Fade to black, clear the stage, set up the next segment, fade back in
 async function nextSegment(setup) {
@@ -146,7 +163,7 @@ await nextSegment(() => {
     S.fx("wallpaper", { image: BOB_WALLPAPER || null });
 });
 
-await S.token({ token: TOKENS.bob, enter: "drop" });
+await showToken(TOKENS.bob, { enter: "drop" });
 
 await S.say("Our first contestant is the One, the Only, Bob!");
 
@@ -159,7 +176,7 @@ await S.say("But worry not folks because we are gonna help him find it!");
 
 await S.say("Bob needs to go around the set and gather all his beloved friends in order to have those fans cheering him on!");
 
-await S.say(["Oh you've got to admire that", { text: "re-hab bravery!", style: "emph" }]);
+await S.say(["Oh you've got to admire that", { text: "rehab bravery!", style: "emph" }]);
 
 S.clearText();
 
@@ -186,7 +203,7 @@ await nextSegment(() => {
     S.fx("static", { from: 0.12, to: 0.12, duration: 0 });
 });
 
-await S.token({ token: TOKENS.warren, enter: "fade" });
+await showToken(TOKENS.warren, { enter: "fade" });
 
 await S.say([
     "Contestant number two should be ready to-",
@@ -227,10 +244,10 @@ await S.wait(600);
 let runes = null;
 
 await nextSegment(() => {
-    S.fx("hypnoSpiral");
+    S.fx("hypnoSpiral", { y: TOKEN_Y });
 });
 
-await S.token({ token: TOKENS.pioccle, enter: "zoom" });
+await showToken(TOKENS.pioccle, { enter: "zoom" });
 
 runes = S.fx("runes");
 
@@ -271,13 +288,13 @@ await S.wait(800);
 let house = null;
 
 await nextSegment(() => {
-    S.background({ css: "radial-gradient(ellipse at 50% 40%, #237a42 0%, #0e3d20 55%, #04150b 100%)" });
+    S.background({ css: "radial-gradient(ellipse at 50% 50%, #237a42 0%, #0e3d20 55%, #04150b 100%)" });
     S.fx("spotlights", { count: 3, colors: ["#fff6c8", "#ffe08a", "#fff6c8"], opacity: 0.2 });
 });
 
 S.sound(SOUNDS.cardFlip);
 
-await S.token({ token: TOKENS.gambit, frame: "card", enter: "cardFlip", card: { rank: "K", suit: "♦" } });
+await showToken(TOKENS.gambit, { frame: "card", enter: "cardFlip", card: { rank: "K", suit: "♦" } });
 
 house = S.fx("houseOfCards", { levels: 5, sound: SOUNDS.cardPlace, crashSound: SOUNDS.bottleCrash });
 
@@ -311,7 +328,7 @@ await nextSegment(() => {
     S.background({ color: "#0b0b0b" });
 });
 
-await S.token({ token: TOKENS.rgb, enter: "fade" });
+await showToken(TOKENS.rgb, { enter: "fade" });
 
 const fuzz = S.fx("static", { from: 0, to: 0.55, duration: 9000, sound: SOUNDS.static, volume: 0.5 });
 
@@ -327,9 +344,9 @@ await S.cover({ duration: 0 });
 
 await S.reset();
 
-S.background({ css: "radial-gradient(ellipse at 50% 42%, #3d0c0c 0%, #170404 60%, #050101 100%)" });
+S.background({ css: "radial-gradient(ellipse at 50% 50%, #3d0c0c 0%, #170404 60%, #050101 100%)" });
 
-await S.token({ token: TOKENS.gregory, enter: "none" });
+await showToken(TOKENS.gregory, { enter: "none" });
 
 const slash = S.fx("slash", { reveal: true, sound: SOUNDS.slash });
 
@@ -372,7 +389,7 @@ await S.wait(1500);
 // ===== Outro =====
 
 await nextSegment(() => {
-    S.background({ css: "radial-gradient(ellipse at 50% 40%, #3a1670 0%, #160830 60%, #06020f 100%)" });
+    S.background({ css: "radial-gradient(ellipse at 50% 50%, #3a1670 0%, #160830 60%, #06020f 100%)" });
     S.fx("spotlights");
 });
 
@@ -390,8 +407,8 @@ await S.cover({ duration: 1200 });
 
 S.stopMusic({ fade: 2500 });
 
-if (FINAL_SCENE)
-    await Cutscene.scene.change({ sceneName: FINAL_SCENE });
+if (finalScene)
+    await Cutscene.scene.change({ sceneName: finalScene });
 
 await S.wait(800);
 

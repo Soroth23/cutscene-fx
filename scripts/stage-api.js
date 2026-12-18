@@ -119,7 +119,7 @@ export function registerStageAPI() {
     // token: name or id on the current scene (or pass image + name yourself)
     // frame: "none" | "circle" | "card"     card: { rank: "K", suit: "♦" }
     // enter: "pop" | "drop" | "fade" | "zoom" | "cardFlip" | "none"
-    // Other options: size (px), y (% from top, default 40), showName
+    // Other options: size (px), y (% from top, default 50 = dead centre), showName
     S.token = async ({ token = null, image = null, name = null, ...options } = {}) => {
 
         const info = token && !image ? S.tokenInfo(token) : null;
