@@ -1,0 +1,58 @@
+/* "We'll Be Right Back!" chomp: stage fx "brb" and the pause screen */
+
+.cfx-brb {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Shrink-wraps the words; the jaws are sized and placed against it */
+.cfx-brb-mouth {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
+
+.cfx-brb-words {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    white-space: nowrap;
+    font-family: "Modesto Condensed", "Signika", serif;
+    font-size: calc(clamp(60px, 9vw, 170px) * var(--brb-size, 1));
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--brb-color, #ffe14a);
+    -webkit-text-stroke: 0.04em #2a0a00;
+    paint-order: stroke fill;
+    text-shadow: 0 0.06em 0 #7a1d00, 0 0.12em 0.25em rgba(0, 0, 0, 0.7);
+}
+
+.cfx-brb-word {
+    display: inline-block;
+    opacity: 0;
+}
+
+.cfx-brb-jaw {
+    position: absolute;
+    left: 50%;
+    width: var(--brb-jaw-width, 120%);
+    max-width: none;
+    height: auto;
+    border: none;
+    opacity: 0;
+}
+
+/* Closed pose: each jaw's teeth edge on the middle line, pushed past it by --brb-bite */
+.cfx-brb-jaw-top {
+    bottom: 50%;
+    translate: -50% var(--brb-bite, 8%);
+}
+
+.cfx-brb-jaw-bottom {
+    top: 50%;
+    translate: -50% calc(var(--brb-bite, 8%) * -1);
+}

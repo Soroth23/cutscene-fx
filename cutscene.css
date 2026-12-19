@@ -190,3 +190,17 @@ body.cutscene-fx-active #notifications {
     75% { transform: translate(-1px, -2px); }
     100% { transform: translate(1px, 2px); }
 }
+
+/* Custom pause screen (Cutscene.pause.set) */
+
+body.cfx-pause-custom #pause {
+    display: none !important;
+}
+
+.cfx-pause-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background: rgba(0, 0, 0, var(--pause-dim, 0.5));
+}

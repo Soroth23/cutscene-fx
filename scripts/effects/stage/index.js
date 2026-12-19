@@ -7,6 +7,7 @@ import "./fx-paper.js";
 import "./fx-runes.js";
 import "./fx-cards.js";
 import "./fx-hits.js";
+import "./fx-brb.js";
 
 export {
     localStage,
